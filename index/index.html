@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Experiments Showcase</title>
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #667085;
+      --paper: #ffffff;
+      --line: #d7dde8;
+      --blue: #2563eb;
+      --green: #0f766e;
+      --rose: #be123c;
+      --amber: #b45309;
+      --surface: #f5f7fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    header {
+      background:
+        linear-gradient(115deg, rgba(37, 99, 235, 0.94), rgba(15, 118, 110, 0.92)),
+        url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      padding: 44px 22px;
+    }
+
+    .hero {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 12px 0 0;
+      font-size: 18px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 6vw, 64px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: -36px auto 48px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      margin-bottom: 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 14px 30px rgba(31, 41, 55, 0.08);
+    }
+
+    .search-box {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 14px;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 26px rgba(31, 41, 55, 0.06);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+      background: var(--blue);
+    }
+
+    .badge.assignment {
+      background: var(--green);
+    }
+
+    .badge.practical {
+      background: var(--rose);
+    }
+
+    .badge.form {
+      background: var(--amber);
+    }
+
+    .file-type {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+      flex: 1;
+    }
+
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .topic {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 8px;
+      color: var(--muted);
+      font-size: 12px;
+      background: #fafbff;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    a,
+    button {
+      font: inherit;
+    }
+
+    .btn {
+      min-height: 42px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 0 10px;
+    }
+
+    .btn.primary {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .empty {
+      display: none;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        min-height: 240px;
+        padding: 34px 16px;
+      }
+
+      main {
+        width: min(100% - 20px, 1120px);
+      }
+
+      .toolbar,
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .count {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <h1>HTML Experiments Showcase</h1>
+      <p>Browse every assignment, experiment, and practical in one place. Use Google Search to learn more about each topic, or open the original file from your HTML folder.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar" aria-label="Experiment tools">
+      <input class="search-box" id="filterInput" type="search" placeholder="Search experiment, topic, or file name">
+      <span class="count" id="resultCount">Showing all experiments</span>
+    </section>
+
+    <section class="grid" id="experimentGrid" aria-label="Experiment list"></section>
+    <p class="empty" id="emptyState">No matching experiment found.</p>
+  </main>
+
+  <script>
+    const experiments = [
+      {
+        title: "Assignment 1: First HTML Page",
+        file: "Assignment 1.html",
+        type: "Assignment",
+        badge: "assignment",
+        format: "HTML",
+        description: "A first web page using headings and basic HTML document structure.",
+        topics: ["HTML basics", "headings", "web development"],
+        query: "HTML basic page structure headings tutorial"
+      },
+      {
+        title: "Assignment 2: Static Web Page",
+        file: "Assignmnet 2.html",
+        type: "Assignment",
+        badge: "assignment",
+        format: "HTML",
+        description: "A simple static page with about-me content and paragraph elements.",
+        topics: ["static website", "paragraphs", "HTML page"],
+        query: "static web page using HTML tutorial"
+      },
+      {
+        title: "Assignment 3: Text Formatting",
+        file: "Assignment 3.html",
+        type: "Assignment",
+        badge: "assignment",
+        format: "HTML",
+        description: "Examples of bold, italic, mark, underline, deleted, inserted, subscript, and superscript text.",
+        topics: ["text formatting", "HTML tags", "inline elements"],
+        query: "HTML text formatting tags bold italic subscript superscript"
+      },
+      {
+        title: "Assignment 4: HTML Lists",
+        file: "Assignmnet 4.html",
+        type: "Assignment",
+        badge: "assignment",
+        format: "HTML",
+        description: "Unordered, ordered, and definition list examples with simple content.",
+        topics: ["ordered list", "unordered list", "definition list"],
+        query: "HTML ordered unordered definition list examples"
+      },
+      {
+        title: "Experiment 5: Images and Video",
+        file: "Experiment 5.html",
+        type: "Experiment",
+        badge: "experiment",
+        format: "HTML",
+        description: "A media page showing images and a video about D. Y. Patil College of Engineering.",
+        topics: ["image tag", "video tag", "media"],
+        query: "HTML image tag video tag controls autoplay examples"
+      },
+      {
+        title: "Experiment 6: Website Iframe",
+        file: "Ex6 (1).html",
+        type: "Experiment",
+        badge: "experiment",
+        format: "HTML",
+        description: "An embedded webpage using an iframe element.",
+        topics: ["iframe", "embed website", "Wikipedia"],
+        query: "HTML iframe embed external website example"
+      },
+      {
+        title: "Experiment 7: Timetable",
+        file: "Experiment 7 .txt",
+        type: "Experiment",
+        badge: "experiment",
+        format: "TXT",
+        description: "A class timetable created with table rows, columns, table headers, and table data.",
+        topics: ["HTML table", "timetable", "table border"],
+        query: "HTML table timetable example rowspan colspan"
+      },
+      {
+        title: "Experiment 8: Timetable Page",
+        file: "Experiment 8.html",
+        type: "Experiment",
+        badge: "experiment",
+        format: "HTML",
+        description: "A weekly timetable layout using HTML table elements.",
+        topics: ["table layout", "schedule", "HTML rows"],
+        query: "create weekly timetable using HTML table"
+      },
+      {
+        title: "Experiment 9: Student Registration",
+        file: "Experiment 9.html",
+        type: "Experiment",
+        badge: "experiment",
+        format: "HTML",
+        description: "A student registration form using text, email, phone, radio, date, select, textarea, submit, and reset inputs.",
+        topics: ["forms", "input types", "registration"],
+        query: "HTML student registration form input types example"
+      },
+      {
+        title: "Employee Form Validation",
+        file: "form.html",
+        type: "Form",
+        badge: "form",
+        format: "HTML",
+        description: "A styled employee registration form with JavaScript validation and profile photo preview.",
+        topics: ["JavaScript validation", "employee form", "responsive form"],
+        query: "HTML CSS JavaScript employee registration form validation"
+      },
+      {
+        title: "Practical 11: Students XML",
+        file: "Practical_11_Students.xml",
+        type: "Practical",
+        badge: "practical",
+        format: "XML",
+        description: "Student records stored in XML and styled with a linked CSS stylesheet.",
+        topics: ["XML", "CSS stylesheet", "student data"],
+        query: "XML document styled with CSS example student records"
+      },
+      {
+        title: "Practical 11: XML CSS Style",
+        file: "Practical_11_Style.css",
+        type: "Practical",
+        badge: "practical",
+        format: "CSS",
+        description: "CSS rules for displaying XML student data in readable blocks.",
+        topics: ["CSS", "XML styling", "selectors"],
+        query: "style XML file with CSS stylesheet example"
+      },
+      {
+        title: "Practical 12: Bookstore XML",
+        file: "Practical_12_Books.xml",
+        type: "Practical",
+        badge: "practical",
+        format: "XML",
+        description: "A bookstore inventory dataset connected to an XSL transformation.",
+        topics: ["XML data", "bookstore", "XSLT"],
+        query: "XML bookstore inventory XSLT transformation example"
+      },
+      {
+        title: "Practical 12: Bookstore XSL",
+        file: "Practical_12_Style.xsl",
+        type: "Practical",
+        badge: "practical",
+        format: "XSL",
+        description: "An XSLT stylesheet that converts bookstore XML into an HTML table.",
+        topics: ["XSLT", "for-each", "HTML table"],
+        query: "XSLT transform XML to HTML table for-each example"
+      },
+      {
+        title: "Practical 13: Student App XML",
+        file: "Practical_13_App.xml",
+        type: "Practical",
+        badge: "practical",
+        format: "XML",
+        description: "Student app records with departments, marks, and active status values.",
+        topics: ["student marks", "XML app data", "records"],
+        query: "student marks XML data example"
+      },
+      {
+        title: "Practical 13: Student Marks XSL",
+        file: "Practical_13_Style.xsl",
+        type: "Practical",
+        badge: "practical",
+        format: "XSL",
+        description: "An XSLT grade report using conditional row styling and grade selection.",
+        topics: ["xsl choose", "conditional styling", "grades"],
+        query: "XSLT choose if conditional styling XML marks grade report"
+      },
+      {
+        title: "Students XML",
+        file: "students.xml",
+        type: "Practical",
+        badge: "practical",
+        format: "XML",
+        description: "A placeholder XML file for student data practice.",
+        topics: ["XML file", "student records", "data structure"],
+        query: "simple XML student records example"
+      }
+    ];
+
+    const folderPath = "file:///C:/Users/Shubham/OneDrive/Desktop/html/";
+    const grid = document.getElementById("experimentGrid");
+    const filterInput = document.getElementById("filterInput");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+
+    function googleUrl(query) {
+      return "https://www.google.com/search?q=" + encodeURIComponent(query);
+    }
+
+    function localUrl(file) {
+      return folderPath + encodeURIComponent(file).replace(/%2F/g, "/");
+    }
+
+    function createCard(item) {
+      const article = document.createElement("article");
+      article.className = "card";
+      article.dataset.search = [
+        item.title,
+        item.file,
+        item.type,
+        item.description,
+        item.topics.join(" ")
+      ].join(" ").toLowerCase();
+
+      article.innerHTML = `
+        <div class="card-top">
+          <span class="badge ${item.badge}">${item.type}</span>
+          <span class="file-type">${item.format}</span>
+        </div>
+        <h2>${item.title}</h2>
+        <p>${item.description}</p>
+        <div class="topics">
+          ${item.topics.map(topic => `<span class="topic">${topic}</span>`).join("")}
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="${googleUrl(item.query)}" target="_blank" rel="noopener">Google Search</a>
+          <a class="btn" href="${localUrl(item.file)}" target="_blank">Open File</a>
+        </div>
+      `;
+
+      return article;
+    }
+
+    function renderCards() {
+      grid.innerHTML = "";
+      experiments.forEach(item => grid.appendChild(createCard(item)));
+      updateFilter();
+    }
+
+    function updateFilter() {
+      const value = filterInput.value.trim().toLowerCase();
+      let visible = 0;
+
+      [...grid.children].forEach(card => {
+        const match = card.dataset.search.includes(value);
+        card.hidden = !match;
+        if (match) visible += 1;
+      });
+
+      emptyState.style.display = visible === 0 ? "block" : "none";
+      resultCount.textContent = value
+        ? `Showing ${visible} of ${experiments.length} experiments`
+        : `Showing all ${experiments.length} experiments`;
+    }
+
+    filterInput.addEventListener("input", updateFilter);
+    renderCards();
+  </script>
+</body>
+</html>
